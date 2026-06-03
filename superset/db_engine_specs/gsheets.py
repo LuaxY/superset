@@ -52,6 +52,8 @@ if TYPE_CHECKING:
 
 _logger = logging.getLogger()
 
+DEFAULT_REQUEST_TIMEOUT = 120  # seconds
+
 EXAMPLE_GSHEETS_URL = (
     "https://docs.google.com/spreadsheets/d/"
     "1LcWZMsdCl92g7nA-D6qGRqg1T5TiHyuKJUY1u9XAnsk/edit#gid=0"
@@ -439,6 +441,7 @@ class GSheetsEngineSpec(ShillelaghEngineSpec):
         """
         _logger.info("POST %s", url)
         _logger.debug(body)
+        kwargs.setdefault("timeout", DEFAULT_REQUEST_TIMEOUT)
         response = session.post(
             url,
             json=body,
