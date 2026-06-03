@@ -497,6 +497,7 @@ def test_upload_existing(mocker: MockerFixture) -> None:
             mocker.call(
                 "https://sheets.googleapis.com/v4/spreadsheets/1/values/sheet0:clear",
                 json={},
+                timeout=120,
             ),
             mocker.call().json(),
             mocker.call(
@@ -506,6 +507,7 @@ def test_upload_existing(mocker: MockerFixture) -> None:
                     "majorDimension": "ROWS",
                     "values": [["col"], [1], ["foo"], [3.0]],
                 },
+                timeout=120,
                 params={"valueInputOption": "USER_ENTERED"},
             ),
             mocker.call().json(),

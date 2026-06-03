@@ -57,6 +57,8 @@ EXAMPLE_GSHEETS_URL = (
     "1LcWZMsdCl92g7nA-D6qGRqg1T5TiHyuKJUY1u9XAnsk/edit#gid=0"
 )
 
+DEFAULT_REQUEST_TIMEOUT: int = 120
+
 SYNTAX_ERROR_REGEX = re.compile('SQLError: near "(?P<server_error>.*?)": syntax error')
 
 ma_plugin = MarshmallowPlugin()
@@ -442,6 +444,7 @@ class GSheetsEngineSpec(ShillelaghEngineSpec):
         response = session.post(
             url,
             json=body,
+            timeout=kwargs.pop("timeout", DEFAULT_REQUEST_TIMEOUT),
             **kwargs,
         )
 
